@@ -1,10 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>poke-api</title>
+    <title>PokéAPI Explorer - ¡A atraparlos a todos!</title>
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved === 'dark' || (!saved && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        var savedLang = localStorage.getItem('language');
+        if (savedLang === 'en' || savedLang === 'es' || savedLang === 'ja') {
+          document.documentElement.lang = savedLang;
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
