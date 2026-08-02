@@ -31,13 +31,13 @@ export const LanguageSelector: React.FC = () => {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="h-10 pl-3 pr-2.5 rounded-xl flex items-center gap-1.5 bg-bg-surface border border-border-main text-text-title hover:bg-accent-bg cursor-pointer shadow-sm transition-all duration-300"
+        className="h-9 sm:h-10 pl-2 sm:pl-3 pr-1.5 sm:pr-2.5 rounded-xl flex items-center gap-1.5 bg-bg-surface border border-border-main text-text-title hover:bg-accent-bg cursor-pointer shadow-sm transition-all duration-300"
         aria-label={t.changeLanguage}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
         <IoLanguageOutline className="w-4.5 h-4.5 text-accent shrink-0" />
-        <span className="text-xs font-bold tracking-wide">{current.nativeLabel}</span>
+        <span className="hidden sm:inline text-xs font-bold tracking-wide">{current.nativeLabel}</span>
         <IoChevronDownOutline
           className={`w-3.5 h-3.5 text-text-muted transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
         />

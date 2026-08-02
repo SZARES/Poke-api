@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { useQuery, useQueries } from '@tanstack/react-query';
+import { useCallback, useMemo } from 'react';
+import { useQuery, useQueries, keepPreviousData } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import {
@@ -34,6 +34,7 @@ export const usePokemon = (limit = 20) => {
   } = useQuery({
     queryKey: ['pokemon-species-list', currentPage, limit],
     queryFn: () => getPokemonSpeciesList(limit, (currentPage - 1) * limit),
+    placeholderData: keepPreviousData,
   });
 
   const totalCount = speciesListResponse?.count || 0;
@@ -242,30 +243,62 @@ export const usePokemon = (limit = 20) => {
     ? t.searchNotFound(searchQuery)
     : null;
 
-  const goToPage = (page: number) => {
-    const maxPage = totalCount > 0 ? Math.ceil(totalCount / limit) : page;
-    if (page >= 1 && page <= maxPage) {
-      setSearchParams((prev) => {
-        prev.set('page', String(page));
-        return prev;
-      });
-    }
-  };
+  const totalPages = Math.ceil(totalCount / limit);
 
-  const nextPage = () => {
+  const goToPage = useCallback(
+    (page: number) => {
+      const maxPage = totalCount > 0 ? Math.ceil(totalCount / limit) : page;
+      if (page >= 1 && page <= maxPage) {
+        setSearchParams((prev) => {
+          const next = new URLSearchParams(prev);
+          next.set('page', String(page));
+          return next;
+        });
+      }
+    },
+    [totalCount, limit, setSearchParams]
+  );
+
+  const nextPage = useCallback(() => {
     const maxPage = Math.ceil(totalCount / limit);
     if (currentPage < maxPage) {
       goToPage(currentPage + 1);
     }
-  };
+  }, [currentPage, totalCount, limit, goToPage]);
 
-  const prevPage = () => {
+  const prevPage = useCallback(() => {
     if (currentPage > 1) {
       goToPage(currentPage - 1);
     }
-  };
+  }, [currentPage, goToPage]);
 
-  const totalPages = Math.ceil(totalCount / limit);
+  const performSearch = useCallback(
+    (query: string) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        const trimmed = query.trim();
+        if (trimmed) {
+          next.set('q', trimmed);
+        } else {
+          next.delete('q');
+        }
+        return next;
+      });
+    },
+    [setSearchParams]
+  );
+
+  const clearSearch = useCallback(() => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('q');
+      return next;
+    });
+  }, [setSearchParams]);
+
+  const refreshPage = useCallback(() => {
+    refetchList();
+  }, [refetchList]);
 
   return {
     pokemonList: searchResult !== null ? searchResult : pokemonList,
@@ -282,25 +315,10 @@ export const usePokemon = (limit = 20) => {
     nextPage,
     prevPage,
     goToPage,
-    performSearch: (query: string) => {
-      setSearchParams((prev) => {
-        const trimmed = query.trim();
-        if (trimmed) {
-          prev.set('q', trimmed);
-        } else {
-          prev.delete('q');
-        }
-        return prev;
-      });
-    },
+    performSearch,
     isSearching: isSearchActive,
-    clearSearch: () => {
-      setSearchParams((prev) => {
-        prev.delete('q');
-        return prev;
-      });
-    },
-    refreshPage: () => refetchList(),
+    clearSearch,
+    refreshPage,
   };
 };
 

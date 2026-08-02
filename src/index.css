@@ -11,12 +11,14 @@
   --color-text-main: #334155;
   --color-text-title: #0f172a;
   --color-text-muted: #64748b;
-  --color-bg-main: #e0f2fe; /* Light sky blue */
+  --color-bg-main: #e0f2fe;
+  /* Light sky blue */
   --color-bg-surface: #ffffff;
   --color-bg-elevated: #f0f9ff;
   --color-border-main: #bae6fd;
   --color-border-subtle: rgba(186, 230, 253, 0.4);
-  --color-accent: #3b82f6; /* Poké blue */
+  --color-accent: #3b82f6;
+  /* Poké blue */
   --color-accent-bg: rgba(59, 130, 246, 0.08);
   --color-accent-border: rgba(59, 130, 246, 0.25);
   --shadow-brand: 0 12px 24px -6px rgba(14, 165, 233, 0.15), 0 8px 16px -8px rgba(14, 165, 233, 0.1);
@@ -32,7 +34,8 @@
   --color-text-main: #cbd5e1;
   --color-text-title: #f8fafc;
   --color-text-muted: #64748b;
-  --color-bg-main: #0b132b; /* Deep night blue */
+  --color-bg-main: #0b132b;
+  /* Deep night blue */
   --color-bg-surface: rgba(28, 37, 65, 0.85);
   --color-bg-elevated: #1c2541;
   --color-border-main: #3a506b;
@@ -113,10 +116,12 @@ body {
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   transform: translateY(0);
 }
+
 .btn-pokemon-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 0px #1e3a8a, 0 12px 20px -3px rgba(234, 179, 8, 0.4);
 }
+
 .btn-pokemon-primary:active {
   transform: translateY(4px);
   box-shadow: 0 0px 0px #1e3a8a;
@@ -132,10 +137,12 @@ body {
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   transform: translateY(0);
 }
+
 .btn-pokemon-secondary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 0px #1e3a8a, 0 12px 20px -3px rgba(59, 130, 246, 0.4);
 }
+
 .btn-pokemon-secondary:active {
   transform: translateY(4px);
   box-shadow: 0 0px 0px #1e3a8a;
@@ -143,10 +150,13 @@ body {
 
 /* Custom Keyframe Animations for Premium UX */
 @keyframes bounce-slow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(-5%);
     animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
   }
+
   50% {
     transform: translateY(0);
     animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
@@ -161,6 +171,7 @@ body {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -170,12 +181,80 @@ body {
   animation: spin-slow 15s linear infinite;
 }
 
-/* Pokéball overlay pattern */
-.pokeball-watermark {
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.08" fill="%23000000"><path d="M50 0C22.4 0 0 22.4 0 50s22.4 50 50 50 50-22.4 50-50S77.6 0 50 0zm0 8c20.3 0 37.2 14.2 41.2 33.3H68.5c-3.1-6.1-9.5-10.3-16.9-10.3-7.5 0-13.8 4.2-16.9 10.3H8.8C12.8 22.2 29.7 8 50 8zM8.8 58.7h32.8c3.1 6.1 9.5 10.3 16.9 10.3 7.5 0 13.8-4.2 16.9-10.3h32.8c-4 19.1-20.9 33.3-41.2 33.3S12.8 77.8 8.8 58.7zM50 41.3c4.8 0 8.7 3.9 8.7 8.7s-3.9 8.7-8.7 8.7-8.7-3.9-8.7-8.7 3.9-8.7 8.7-8.7z"/></svg>');
+/* Background Pokeball — uses same structure as header pokeball but with subtle colors */
+.pokebola-bg-deco {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 0;
+    overflow: visible;
 }
+
+.dark .pokebola-bg-deco {
+    opacity: 0.02;
+}
+
+/* Pokeball background colors — light theme (subtle, transparent) */
+.pokebola-bg-deco .pokebola {
+    background-color: transparent;
+    border: 5px solid rgba(0, 0, 0, 0.06);
+    box-shadow: none;
+    transform: none;
+}
+
+.pokebola-bg-deco .pokebola:before {
+    background-color: rgba(239, 64, 54, 0.22);
+}
+
+.pokebola-bg-deco .pokebola:after {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.pokebola-bg-deco .pokebola-botao {
+    background-color: transparent;
+    border: 10px solid rgba(0, 0, 0, 0.05);
+}
+
+.pokebola-bg-deco .pokebola-botao:before {
+    background-color: transparent;
+    border: 3px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Pokeball background colors — dark theme (subtle, transparent) */
+.dark .pokebola-bg-deco .pokebola {
+    border: 5px solid rgba(255, 255, 255, 0.04);
+}
+
+.dark .pokebola-bg-deco .pokebola:before {
+    background-color: rgba(239, 64, 54, 0.12);
+}
+
+.dark .pokebola-bg-deco .pokebola:after {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.dark .pokebola-bg-deco .pokebola-botao {
+    border: 10px solid rgba(255, 255, 255, 0.03);
+}
+
+.dark .pokebola-bg-deco .pokebola-botao:before {
+    border: 3px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Card-level subtle pokeball watermark */
+.pokeball-watermark {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><circle cx="50" cy="50" r="48" fill="none" stroke="%23000" stroke-width="2"/><path d="M2,50 H98" stroke="%23000" stroke-width="2"/><circle cx="50" cy="50" r="12" fill="none" stroke="%23000" stroke-width="2"/><circle cx="50" cy="50" r="7" fill="none" stroke="%23000" stroke-width="1"/><circle cx="50" cy="50" r="3" fill="none" stroke="%23000" stroke-width="2"/></svg>');
+    background-size: 100px 100px;
+    background-position: center;
+}
+
 .dark .pokeball-watermark {
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05" fill="%23ffffff"><path d="M50 0C22.4 0 0 22.4 0 50s22.4 50 50 50 50-22.4 50-50S77.6 0 50 0zm0 8c20.3 0 37.2 14.2 41.2 33.3H68.5c-3.1-6.1-9.5-10.3-16.9-10.3-7.5 0-13.8 4.2-16.9 10.3H8.8C12.8 22.2 29.7 8 50 8zM8.8 58.7h32.8c3.1 6.1 9.5 10.3 16.9 10.3 7.5 0 13.8-4.2 16.9-10.3h32.8c-4 19.1-20.9 33.3-41.2 33.3S12.8 77.8 8.8 58.7zM50 41.3c4.8 0 8.7 3.9 8.7 8.7s-3.9 8.7-8.7 8.7-8.7-3.9-8.7-8.7 3.9-8.7 8.7-8.7z"/></svg>');
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><circle cx="50" cy="50" r="48" fill="none" stroke="%23fff" stroke-width="2"/><path d="M2,50 H98" stroke="%23fff" stroke-width="2"/><circle cx="50" cy="50" r="12" fill="none" stroke="%23fff" stroke-width="2"/><circle cx="50" cy="50" r="7" fill="none" stroke="%23fff" stroke-width="1"/><circle cx="50" cy="50" r="3" fill="none" stroke="%23fff" stroke-width="2"/></svg>');
 }
 
 /* Scrollbar Customization for Sleek Look */
@@ -205,4 +284,84 @@ body {
 
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #3b82f6;
+}
+
+/* CSS Pokeball from user — exact styling */
+.pokebola {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    background-color: #FFF;
+    border: 5px solid #000;
+    border-radius: 50%;
+    box-shadow: inset -10px 10px 0 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transform: none;
+    margin: 20px auto;
+}
+.pokebola:before, .pokebola:after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+.pokebola:before {
+    top: 0;
+    left: 0;
+    background-color: #EF4036;
+    width: 100%;
+    height: 50%;
+}
+.pokebola:after {
+    top: calc(50% - 10px);
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-color: #000;
+}
+.pokebola-botao {
+    width: 50px;
+    height: 50px;
+    background-color: #FFF;
+    border: 10px solid #000;
+    border-radius: 50%;
+    position: absolute;
+    top: calc(50% - 25px);
+    left: calc(50% - 25px);
+    z-index: 10;
+}
+.pokebola-botao:before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 10px);
+    left: calc(50% - 10px);
+    width: 20px;
+    height: 20px;
+    background-color: #FFF;
+    border: 3px solid #000;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+@keyframes gira {
+    0% { transform: rotate(-45deg); }
+    50% { transform: rotate(45deg); }
+    100% { transform: rotate(-45deg); }
+}
+
+/* Header pokebola container — scaled without shrinking on mobile */
+.pokebola-container {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: visible;
+}
+.pokebola-container .pokebola {
+    margin: 0;
+}
+.pokebola-scale {
+    transform: scale(0.24);
+    transform-origin: center center;
 }

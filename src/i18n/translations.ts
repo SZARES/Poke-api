@@ -22,6 +22,15 @@ export interface Translations {
   showingSearchResults: (count: number, query: string) => string;
   buildingSearchIndex: string;
   footer: (year: number) => string;
+  footerQuote: string;
+  footerTagline: string;
+  footerQuickLinks: string;
+  footerBrowseAll: string;
+  footerLegendary: string;
+  footerTypes: string;
+  footerEvolutions: string;
+  footerBackToTop: string;
+  footerMadeWith: string;
   loadingPokedex: string;
   loadDetailError: string;
   pokemonNotFound: string;
@@ -104,7 +113,16 @@ const TRANSLATIONS: Record<AppLanguage, Omit<Translations, 'stats' | 'types'>> =
         ? `Showing 1 Pokémon matching "${query}".`
         : `Showing ${count} Pokémon matching "${query}".`,
     buildingSearchIndex: 'Preparing search index...',
-    footer: (year) => `PokéAPI Explorer © ${year} — Built with React, Vite and Tailwind CSS v4`,
+    footer: (year) => `PokéAPI Explorer © ${year}`,
+    footerQuote: 'Gotta catch \'em all!',
+    footerTagline: 'Explore the world of Pokémon with detailed stats, evolutions, and more.',
+    footerQuickLinks: 'Quick Links',
+    footerBrowseAll: 'Browse All Pokémon',
+    footerLegendary: 'Legendary Pokémon',
+    footerTypes: 'Types',
+    footerEvolutions: 'Evolutions',
+    footerBackToTop: 'Back to Top',
+    footerMadeWith: 'Made with React, Vite & Tailwind CSS v4',
     loadingPokedex: 'Loading Pokédex data...',
     loadDetailError: 'Could not load Pokémon information. Please try again.',
     pokemonNotFound: 'Pokémon not found.',
@@ -147,7 +165,16 @@ const TRANSLATIONS: Record<AppLanguage, Omit<Translations, 'stats' | 'types'>> =
         ? `Mostrando 1 Pokémon que coincide con "${query}".`
         : `Mostrando ${count} Pokémon que coinciden con "${query}".`,
     buildingSearchIndex: 'Preparando índice de búsqueda...',
-    footer: (year) => `PokéAPI Explorer © ${year} — Creado con React, Vite y Tailwind CSS v4`,
+    footer: (year) => `PokéAPI Explorer © ${year}`,
+    footerQuote: '¡Hazte con todos!',
+    footerTagline: 'Explora el mundo Pokémon con estadísticas detalladas, evoluciones y más.',
+    footerQuickLinks: 'Enlaces Rápidos',
+    footerBrowseAll: 'Ver Todos los Pokémon',
+    footerLegendary: 'Pokémon Legendarios',
+    footerTypes: 'Tipos',
+    footerEvolutions: 'Evoluciones',
+    footerBackToTop: 'Volver Arriba',
+    footerMadeWith: 'Creado con React, Vite y Tailwind CSS v4',
     loadingPokedex: 'Cargando datos de la Pokédex...',
     loadDetailError: 'No se pudo cargar la información del Pokémon. Inténtalo de nuevo.',
     pokemonNotFound: 'Pokémon no encontrado.',
@@ -190,7 +217,16 @@ const TRANSLATIONS: Record<AppLanguage, Omit<Translations, 'stats' | 'types'>> =
         ? `「${query}」に一致するポケモンを1件表示しています。`
         : `「${query}」に一致するポケモンを${count}件表示しています。`,
     buildingSearchIndex: '検索インデックスを準備中...',
-    footer: (year) => `PokéAPI Explorer © ${year} — React、Vite、Tailwind CSS v4 で作成`,
+    footer: (year) => `PokéAPI Explorer © ${year}`,
+    footerQuote: 'ポケモンゲットだぜ！',
+    footerTagline: '詳細なステータス、進化、タイプなどでポケモンの世界を探索しよう。',
+    footerQuickLinks: 'クイックリンク',
+    footerBrowseAll: 'すべてのポケモン',
+    footerLegendary: '伝説のポケモン',
+    footerTypes: 'タイプ',
+    footerEvolutions: '進化',
+    footerBackToTop: 'トップに戻る',
+    footerMadeWith: 'React、Vite、Tailwind CSS v4 で作成',
     loadingPokedex: 'ポケデックスデータを読み込み中...',
     loadDetailError: 'ポケモン情報を読み込めませんでした。もう一度お試しください。',
     pokemonNotFound: 'ポケモンが見つかりません。',
