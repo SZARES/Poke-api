@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokéAPI Explorer - ¡A atraparlos a todos!</title>
+    <!--
+      This inline script intentionally blocks HTML parsing to prevent FOUC
+      (Flash of Unstyled Content) for the dark/light theme. It must run BEFORE
+      the browser paints the page so the correct theme class is already set.
+      Extracting it to an external script with async/defer would cause a brief
+      flash of the wrong theme on page load.
+    -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved === 'dark' || (!saved && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        var savedLang = localStorage.getItem('language');
+        if (savedLang === 'en' || savedLang === 'es' || savedLang === 'ja') {
+          document.documentElement.lang = savedLang;
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-KjVjlg75.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DYzJBBxe.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
