@@ -1,82 +1,249 @@
-# PokéAPI Explorer 🚀
+# PokéAPI Explorer
 
-PokéAPI Explorer es una aplicación web moderna, responsiva e interactiva diseñada en React, Vite y TypeScript, que consume la API de **PokéAPI** para catalogar y explorar las especies de Pokémon con una experiencia de usuario (UX) premium.
+<p align="center">
+  <img src="./public/logo.png" alt="PokéAPI Explorer logo" width="96" height="96" />
+</p>
 
-## 🎯 Características Principales
+<p align="center">
+  <strong>¡Atrapalos a todos… con una UX premium!</strong>
+</p>
 
-- **Carrusel de Pokémon Destacados**: Un carrusel animado en la parte superior que presenta Pokémon populares/legendarios con auto-play inteligente (pausado en hover) y fondos dinámicos basados en el color de su especie.
-- **Paginación Numérica Interactiva**: Navegación fluida por la lista de especies de Pokémon con soporte para puntos suspensivos (`...`) en rangos de páginas grandes.
-- **Buscador Integrado**: Permite buscar cualquier Pokémon por su nombre o ID de la Pokédex Nacional, cargando directamente su tarjeta.
-- **Detalle Inmersivo**: Panel detallado del Pokémon seleccionado con:
-  - Descripción de la Pokédex oficial (con preferencia en español y fallback a inglés).
-  - Estadísticas base con barras de progreso de colores dinámicos (según el valor de la estadística).
-  - Datos físicos (peso y altura formateados) y habilidades (incluyendo etiquetas de habilidad oculta).
-  - **Línea Evolutiva Completa**: Resuelve recursivamente la cadena de evolución del Pokémon seleccionado y precarga las imágenes de cada etapa evolutiva.
-- **Modo Claro / Oscuro**: Selector de tema de alta fidelidad que se adapta automáticamente a la preferencia del sistema operativo y guarda la elección del usuario de forma persistente en `localStorage`.
-- **Esqueletos de Carga (Skeletons)**: Transiciones suaves mediante componentes placeholders durante la carga de datos.
+<p align="center">
+  Catálogo interactivo de Pokémon construido con React, Vite y TypeScript.<br />
+  Explora especies, busca por nombre o ID, y descubre stats, habilidades y líneas evolutivas.
+</p>
 
-## 🛠️ Tecnologías y Librerías Utilizadas
+<p align="center">
+  <a href="#-características">Características</a> ·
+  <a href="#-demo-local">Demo local</a> ·
+  <a href="#-stack-tecnológico">Stack</a> ·
+  <a href="#-arquitectura">Arquitectura</a> ·
+  <a href="#-créditos">Créditos</a>
+</p>
 
-- **React 19 & Vite 8**: Entorno de desarrollo ultrarrápido con Hot Module Replacement (HMR).
-- **TypeScript**: Estricto tipado estático para garantizar la confiabilidad y mantenibilidad de la aplicación.
-- **Tailwind CSS v4**: El nuevo compilador CSS optimizado, con variables HSL para transiciones de temas dinámicos y personalización animada.
-- **Axios**: Cliente HTTP robusto con configuración centralizada para consumir la PokéAPI de manera eficiente.
-- **React Router DOM v7**: Enrutamiento declarativo limpio para la navegación entre el catálogo (`/`) y los detalles (`/pokemon/:name`).
-- **React Icons**: Colección de iconos modernos y responsivos (Io5).
+---
 
-## 📂 Estructura del Proyecto
+## ¿Qué es esto?
 
-La estructura del código sigue el patrón de **Arquitectura Limpia** separando responsabilidades:
+**PokéAPI Explorer** es una Pokédex web moderna, responsive y multilingüe (ES / EN / JA).  
+Consume la [PokéAPI](https://pokeapi.co) para ofrecer una experiencia de exploración fluida, con tema claro/oscuro, búsqueda inteligente y detalle inmersivo de cada Pokémon.
+
+> Hecho con cariño por **Bruss Silva** · [SZARES](https://github.com/SZARES)
+
+---
+
+## Características
+
+| Feature | Descripción |
+|--------|-------------|
+| **Carrusel destacado** | Auto-play de Pokémon legendarios/populares, pausa al hover y fondos dinámicos por color de especie |
+| **Catálogo paginado** | Navegación numérica con ellipsis (`…`) en rangos grandes |
+| **Búsqueda** | Por nombre (localizado) o ID de la Pokédex Nacional |
+| **Detalle inmersivo** | Descripción, stats con barras de color, peso/altura, habilidades y línea evolutiva completa |
+| **i18n** | Español, English y 日本語 — UI + nombres oficiales de PokéAPI |
+| **Tema claro / oscuro** | Respeta el sistema, se guarda en `localStorage` y evita FOUC |
+| **Skeletons** | Placeholders suaves mientras cargan los datos |
+
+---
+
+## Demo local
+
+### Requisitos
+
+- **Node.js** 18+ (recomendado 20+)
+- **npm** (o bun / pnpm si preferís)
+
+### Instalación
+
+```bash
+# 1. Clonar
+git clone https://github.com/SZARES/Poke-api.git
+cd Poke-api
+
+# 2. Instalar dependencias
+npm i
+
+# 3. Levantar en desarrollo
+npm run dev
+```
+
+Abrí [http://localhost:5173](http://localhost:5173) y listo.
+
+### Scripts disponibles
+
+| Comando | Qué hace |
+|---------|----------|
+| `npm run dev` | Servidor de desarrollo con HMR (Vite) |
+| `npm run build` | Typecheck + build de producción |
+| `npm run preview` | Sirve el build de producción localmente |
+| `npm run lint` | ESLint sobre todo el proyecto |
+
+---
+
+## Stack tecnológico
+
+### Core
+
+| Librería | Versión | Rol en el proyecto |
+|----------|---------|--------------------|
+| **[React](https://react.dev)** | 19 | UI y composición de componentes |
+| **[React DOM](https://react.dev)** | 19 | Render al DOM (`main.tsx`) |
+| **[TypeScript](https://www.typescriptlang.org)** | 6 | Tipado estático en todo el código |
+| **[Vite](https://vite.dev)** | 8 | Bundler, dev server y HMR |
+| **[Tailwind CSS](https://tailwindcss.com)** | 4 | Estilos utility-first + dark mode |
+| **[@tailwindcss/vite](https://tailwindcss.com)** | 4 | Plugin oficial de Tailwind para Vite |
+
+### Datos y navegación
+
+| Librería | Dónde se usa | Para qué |
+|----------|--------------|----------|
+| **[Axios](https://axios-http.com)** | `src/api/pokeApi.ts` → consumido por `src/service/*` | Cliente HTTP con `baseURL`, timeout y headers hacia PokéAPI |
+| **[TanStack React Query](https://tanstack.com/query)** | `src/queryClient.ts`, `src/App.tsx`, hooks en `src/hooks/*` | Caché, estados de carga/error, `useQuery` / `useQueries`, `keepPreviousData` |
+| **[React Router DOM](https://reactrouter.com)** | `src/App.tsx`, `src/pages/*`, `src/hooks/usePokemon.ts`, links en cards/carousel/detalle | Rutas `/` y `/pokemon/:name`, `searchParams` (`page`, `q`), navegación con estado |
+
+### UI
+
+| Librería | Dónde se usa | Para qué |
+|----------|--------------|----------|
+| **[React Icons](https://react-icons.github.io/react-icons/)** (Ionicons 5) | `SearchBar`, `Pagination`, `PokeCarousel`, `PokeDetail`, `Footer`, `ThemeToggle`, `LanguageSelector`, `Detail` | Iconos de búsqueda, flechas, sol/luna, idioma, scroll-to-top |
+
+### Tooling (dev)
+
+| Herramienta | Uso |
+|-------------|-----|
+| **ESLint** + **typescript-eslint** | Lint de TS/TSX |
+| **eslint-plugin-react-hooks** | Reglas de Hooks y React Compiler |
+| **eslint-plugin-react-refresh** | Compatibilidad con Fast Refresh de Vite |
+| **@vitejs/plugin-react** | JSX transform y Fast Refresh |
+| **@types/react** / **@types/react-dom** / **@types/node** | Tipos para el ecosistema |
+
+---
+
+## Arquitectura
+
+El código sigue una **arquitectura limpia por capas**: la UI no habla con HTTP; los hooks orquestan; los services hablan con la API.
 
 ```text
 src/
-├── api/          # Instancia base configurada de Axios (pokeApi.ts)
-├── assets/       # Activos estáticos
-├── components/   # Componentes de interfaz de usuario reutilizables (PokeCard, PokeCarousel, PokeDetail, Pagination, Loading)
-├── hooks/        # Lógica de estado reutilizable (usePokemon.ts con almacenamiento en caché en memoria)
-├── pages/        # Vistas completas de la aplicación (Home, Detail)
-├── service/      # Servicios de llamada a la PokéAPI (pokeService.ts)
-├── types/        # Modelos e interfaces de TypeScript (pokemon.ts)
-├── utils/        # Funciones auxiliares y mapeos de temas visuales (helpers.ts)
-├── App.tsx       # Enrutador principal y configuración global del tema
-└── main.tsx      # Punto de entrada de la aplicación
+├── api/              # Cliente Axios (infraestructura HTTP)
+│   └── pokeApi.ts
+├── service/          # Llamadas a PokéAPI
+│   ├── pokeService.ts
+│   └── searchService.ts
+├── hooks/            # Lógica de estado y orquestación
+│   ├── usePokemon.ts           # Compositor (lista + search + featured)
+│   ├── usePokemonList.ts
+│   ├── usePokemonSearch.ts
+│   ├── useFeaturedPokemon.ts
+│   ├── usePokemonDetail.ts
+│   ├── useLanguage.ts
+│   └── useTheme.ts
+├── pages/            # Vistas de ruta
+│   ├── Home.tsx
+│   └── Detail.tsx
+├── components/       # UI reutilizable
+│   ├── HomeHeader.tsx / HeaderActions.tsx
+│   ├── SearchBar.tsx / PokemonGrid.tsx
+│   ├── PokeCard.tsx / PokeCarousel.tsx / PokeDetail.tsx
+│   ├── Pagination.tsx / Loading.tsx
+│   ├── ThemeToggle.tsx / LanguageSelector.tsx
+│   └── Footer.tsx
+├── context/          # LanguageProvider
+├── i18n/             # Traducciones ES / EN / JA
+├── types/            # Modelos TypeScript
+├── utils/            # formatters, localization, search, themeMaps…
+├── queryClient.ts    # Config global de React Query
+├── App.tsx           # Providers + router
+└── main.tsx          # Entry point
 ```
 
-## 🧠 Decisiones de Arquitectura y Rendimiento
+### Flujo de datos (simplificado)
 
-1. **Caché en Memoria (Module-Level Caching)**: Para evitar peticiones redundantes a la PokéAPI al paginar de ida y vuelta o re-visitar detalles, el custom hook `usePokemon` almacena en memoria caché los datos de las páginas consultadas y la información de tarjetas. La carga de páginas previamente visitadas es instantánea (0ms).
-2. **Consultas en Paralelo (`Promise.all`)**: Al cargar una página, se obtienen las especies del catálogo y, posteriormente, se consultan los detalles individuales y de especie en paralelo. Esto reduce sustancialmente el tiempo de carga total.
-3. **Mapeo de Colores Temáticos**: Se desarrolló un helper (`helpers.ts`) que mapea dinámicamente las categorías de color oficiales de PokéAPI (`green`, `red`, `blue`, etc.) y los tipos de Pokémon (`grass`, `fire`, `water`, etc.) a paletas de colores HSL suaves y accesibles que se integran de forma natural con el diseño oscuro/claro.
-
-## 🚀 Instalación y Uso Local
-
-Sigue estos pasos para clonar y ejecutar el proyecto en tu máquina local:
-
-### 1. Clonar el repositorio
-```bash
-git clone <url-del-repositorio>
-cd poke-api
+```text
+Page (Home / Detail)
+    → Hooks (usePokemon*, usePokemonDetail)
+        → Services (pokeService / searchService)
+            → Axios (pokeApi)
+                → https://pokeapi.co/api/v2/
 ```
 
-### 2. Instalar dependencias
-Este proyecto utiliza `npm` (o puedes usar `bun` si lo tienes instalado):
-```bash
-npm install
-```
+### Decisiones clave
 
-### 3. Iniciar el servidor de desarrollo
-Ejecuta el siguiente comando para levantar el servidor local:
-```bash
-npm run dev
-```
-Abre tu navegador y entra en la dirección [http://localhost:5173](http://localhost:5173).
+1. **React Query como caché de servidor** — evita refetch innecesarios al paginar o volver al detalle.
+2. **Hooks por responsabilidad** — lista, búsqueda, destacados y detalle viven en archivos separados; `usePokemon` los compone.
+3. **Componentes presentacionales** — cards y carousel reciben props; no leen el router directamente.
+4. **i18n propio** — traducciones de UI + nombres/flavor text oficiales de PokéAPI por idioma.
+5. **Tema sin FOUC** — script mínimo en `index.html` aplica dark/light antes del primer paint.
 
-### 4. Construir para producción
-Para compilar una versión optimizada de producción:
-```bash
-npm run build
-```
-Para probar la compilación de producción localmente:
-```bash
-npm run preview
-```
+---
+
+## Rutas
+
+| Ruta | Página | Descripción |
+|------|--------|-------------|
+| `/` | `Home` | Catálogo, carrusel, búsqueda y paginación |
+| `/pokemon/:name` | `Detail` | Ficha completa del Pokémon |
+| `*` | redirect | Cualquier ruta desconocida vuelve a `/` |
+
+Query params en Home:
+
+- `?page=2` — página del catálogo  
+- `?q=charizard` — búsqueda activa  
+
+---
+
+## Capturas de la experiencia
+
+La app prioriza:
+
+- **Feedback visual** (skeletons, barras de stats, badges de tipo)
+- **Accesibilidad básica** (`aria-label`, contraste en dark mode, `lang` dinámico)
+- **Responsive** desde mobile hasta desktop (grid 2 → 6 columnas)
+
+---
+
+## Créditos
+
+### Autor
+
+**Bruss Silva**  
+GitHub: [SZARES](https://github.com/SZARES)  
+Proyecto: [Poke-api](https://github.com/SZARES/Poke-api)
+
+### Datos
+
+Todos los datos de Pokémon provienen de **[PokéAPI](https://pokeapi.co)** — la API open source más completa del universo Pokémon.  
+Sin ellos, esta Pokédex no existiría. ¡Gracias a la comunidad de PokéAPI!
+
+### Recursos visuales
+
+La Pokébola en CSS (logo y watermark decorativo) está inspirada en el CodePen:
+
+- **[Pokeball CSS — chili_design](https://codepen.io/chili_design/pen/GqOVrg)**
+
+Adaptada e integrada al sistema de diseño (tema claro/oscuro, escala en header y footer).
+
+### Agradecimientos del ecosistema
+
+- React & Vite teams  
+- TanStack Query  
+- Tailwind CSS  
+- React Router  
+- React Icons  
+
+---
+
+## Licencia y uso
+
+Proyecto personal / prueba técnica con fines educativos y de portfolio.
+
+- Pokémon y sus nombres son marcas de **Nintendo / Creatures Inc. / GAME FREAK**.  
+- Este proyecto **no está afiliado** oficialmente a Nintendo ni a The Pokémon Company.  
+- Datos vía PokéAPI bajo sus términos de uso.
+
+---
+
+<p align="center">
+  <strong>Gotta catch 'em all… with clean code.</strong><br />
+  <sub>Hecho con React, Vite, TypeScript y mucho ⚡ por Bruss Silva</sub>
+</p>
