@@ -108,8 +108,16 @@ export interface EvolutionChainResponse {
   chain: EvolutionNode;
 }
 
-// Combined model for the display card and list
-export interface PokemonCardData {
+// Model for a single stage in an evolution chain
+export interface EvolutionStage {
+  id: number;
+  name: string;
+  displayName: string;
+  imageUrl: string;
+}
+
+// Combined model for the display card, list, carousel, and search results
+export interface PokemonSummary {
   id: number;
   name: string;
   displayName: string;

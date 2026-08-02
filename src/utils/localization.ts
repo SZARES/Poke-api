@@ -1,6 +1,6 @@
 import type { AppLanguage } from '../i18n/languages';
 import type { PokemonSpeciesDetail } from '../types/pokemon';
-import { capitalize } from './helpers';
+import { capitalize } from './stringUtils';
 
 interface LocalizedEntry {
   language: { name: string };

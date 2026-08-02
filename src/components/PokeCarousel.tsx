@@ -1,31 +1,28 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { IoChevronBack, IoChevronForward } from 'react-icons/io5';
-import type { PokemonCardData } from '../types/pokemon';
-import { getTypeStyles, getSpeciesColorStyles } from '../utils/helpers';
-import { useLanguage } from '../context/LanguageContext';
+import type { PokemonSummary } from '../types/pokemon';
+import { getTypeStyles, getSpeciesColorStyles } from '../utils/themeMaps';
+import { useLanguage } from '../hooks/useLanguage';
 
 interface PokeCarouselProps {
-    pokemonList: PokemonCardData[];
+    pokemonList: PokemonSummary[];
     currentPage: number;
+    searchQuery: string;
 }
 
-export const PokeCarousel: React.FC<PokeCarouselProps> = ({ pokemonList, currentPage }) => {
+export const PokeCarousel: React.FC<PokeCarouselProps> = ({ pokemonList, currentPage, searchQuery }) => {
     const { t } = useLanguage();
-    const [searchParams] = useSearchParams();
-    const searchQuery = searchParams.get('q') ?? '';
     const [activeIndex, setActiveIndex] = useState(0);
     const [isHovered, setIsHovered] = useState(false);
-    const [isTransitioning, setIsTransitioning] = useState(false);
-    const autoPlayRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
+    const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
     const SLIDE_COUNT = pokemonList.length;
 
     const goTo = useCallback((index: number) => {
-        if (isTransitioning || SLIDE_COUNT === 0) return;
-        setIsTransitioning(true);
+        if (SLIDE_COUNT === 0) return;
         setActiveIndex(index);
-    }, [isTransitioning, SLIDE_COUNT]);
+    }, [SLIDE_COUNT]);
 
     const nextSlide = useCallback(() => {
         const next = activeIndex === SLIDE_COUNT - 1 ? 0 : activeIndex + 1;
@@ -39,7 +36,7 @@ export const PokeCarousel: React.FC<PokeCarouselProps> = ({ pokemonList, current
 
     useEffect(() => {
         if (SLIDE_COUNT === 0) return;
-        if (!isHovered && !isTransitioning) {
+        if (!isHovered) {
             autoPlayRef.current = setInterval(() => {
                 nextSlide();
             }, 5000);
@@ -47,17 +44,9 @@ export const PokeCarousel: React.FC<PokeCarouselProps> = ({ pokemonList, current
         return () => {
             if (autoPlayRef.current) clearInterval(autoPlayRef.current);
         };
-    }, [isHovered, isTransitioning, nextSlide, SLIDE_COUNT]);
+    }, [isHovered, nextSlide, SLIDE_COUNT]);
 
-    // Reset to first slide when pokemonList changes (e.g. page change)
-    useEffect(() => {
-        setActiveIndex(0);
-        setIsTransitioning(false);
-    }, [pokemonList]);
-
-    const handleTransitionEnd = () => {
-        setIsTransitioning(false);
-    };
+    // Note: activeIndex resets naturally when the carousel is remounted by the parent with a changing key.
 
     const padId = (id: number) => id.toString().padStart(3, '0');
 
@@ -76,7 +65,6 @@ export const PokeCarousel: React.FC<PokeCarouselProps> = ({ pokemonList, current
                     transform: `translateX(-${activeIndex * 100}%)`,
                     transition: 'transform 550ms cubic-bezier(0.32, 0.72, 0, 1)',
                 }}
-                onTransitionEnd={handleTransitionEnd}
             >
                 {pokemonList.map((pokemon) => {
                     const speciesStyle = getSpeciesColorStyles(pokemon.color);

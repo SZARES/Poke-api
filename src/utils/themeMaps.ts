@@ -1,19 +1,11 @@
-export const capitalize = (str: string): string => {
-  if (!str) return '';
-  return str.charAt(0).toUpperCase() + str.slice(1);
-};
-
-export const formatHeight = (decimeters: number): string => {
-  const meters = decimeters / 10;
-  return `${meters.toFixed(1)} m`;
-};
-
-export const formatWeight = (hectograms: number): string => {
-  const kg = hectograms / 10;
-  return `${kg.toFixed(1)} kg`;
-};
-
-// Maps Pokemon types to beautiful Tailwind theme styling
+/**
+ * Maps Pokemon types to Tailwind CSS utility classes.
+ *
+ * WARNING: These class names must remain literal strings in source code.
+ * Tailwind's build-time scanner detects them from the switch cases.
+ * Do not construct them dynamically (e.g. `bg-${color}-50`) or they
+ * will be purged in production builds.
+ */
 export const getTypeStyles = (type: string): { bg: string; text: string; border: string; glow: string } => {
   const normalized = type.toLowerCase();
   switch (normalized) {
@@ -153,7 +145,13 @@ export const getTypeStyles = (type: string): { bg: string; text: string; border:
   }
 };
 
-// Maps Pokemon species color to premium theme backgrounds
+/**
+ * Maps Pokemon species colors to Tailwind CSS utility classes.
+ *
+ * WARNING: These class names must remain literal strings in source code.
+ * Tailwind's build-time scanner detects them from the switch cases.
+ * Do not construct them dynamically or they will be purged.
+ */
 export const getSpeciesColorStyles = (color: string): { bg: string; text: string; border: string; darkBg: string } => {
   const normalized = color.toLowerCase();
   switch (normalized) {

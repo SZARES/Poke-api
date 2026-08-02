@@ -1,21 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { IoChevronForward } from 'react-icons/io5';
-import type { PokemonDetail, PokemonSpeciesDetail } from '../types/pokemon';
-import { capitalize, getTypeStyles, formatHeight, formatWeight } from '../utils/helpers';
-import { useLanguage } from '../context/LanguageContext';
+import type { PokemonDetail, PokemonSpeciesDetail, EvolutionStage } from '../types/pokemon';
+import { capitalize } from '../utils/stringUtils';
+import { formatHeight, formatWeight } from '../utils/formatters';
+import { getTypeStyles } from '../utils/themeMaps';
+import { useLanguage } from '../hooks/useLanguage';
 import {
   getLocalizedFlavorText,
   getLocalizedGenus,
   getLocalizedPokemonName,
 } from '../utils/localization';
-
-interface EvolutionStage {
-  id: number;
-  name: string;
-  displayName: string;
-  imageUrl: string;
-}
 
 interface PokeDetailProps {
   pokemon: PokemonDetail;

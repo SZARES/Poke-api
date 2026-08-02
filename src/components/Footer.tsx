@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { IoArrowUpOutline } from 'react-icons/io5';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
@@ -8,34 +8,9 @@ export const Footer: React.FC = () => {
   const footerRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
-  /**
-   * Manual smooth scroll with requestAnimationFrame.
-   * Guarantees smooth animation across all browsers,
-   * even when `overflow-y: scroll` on <body> breaks
-   * native `window.scrollTo({ behavior: 'smooth' })`.
-   */
-  const scrollToTop = useCallback(() => {
-    const startY = window.scrollY || document.documentElement.scrollTop;
-    const duration = 900;
-    const startTime = performance.now();
-
-    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-
-    const step = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = easeOutCubic(progress);
-      const newY = startY * (1 - eased);
-
-      window.scrollTo(0, newY);
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
-    };
-
-    requestAnimationFrame(step);
-  }, []);
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(

@@ -1,18 +1,17 @@
 import React from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import type { PokemonCardData } from '../types/pokemon';
-import { getTypeStyles, getSpeciesColorStyles } from '../utils/helpers';
-import { useLanguage } from '../context/LanguageContext';
+import { Link } from 'react-router-dom';
+import type { PokemonSummary } from '../types/pokemon';
+import { getTypeStyles, getSpeciesColorStyles } from '../utils/themeMaps';
+import { useLanguage } from '../hooks/useLanguage';
 
 interface PokeCardProps {
-    pokemon: PokemonCardData;
+    pokemon: PokemonSummary;
     currentPage: number;
+    searchQuery: string;
 }
 
-export const PokeCard: React.FC<PokeCardProps> = ({ pokemon, currentPage }) => {
+export const PokeCard: React.FC<PokeCardProps> = ({ pokemon, currentPage, searchQuery }) => {
     const { t } = useLanguage();
-    const [searchParams] = useSearchParams();
-    const searchQuery = searchParams.get('q') ?? '';
     const speciesStyle = getSpeciesColorStyles(pokemon.color);
     const padId = (id: number) => id.toString().padStart(3, '0');
 

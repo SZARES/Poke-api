@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { IoLanguageOutline, IoChevronDownOutline } from 'react-icons/io5';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../hooks/useLanguage';
 import { SUPPORTED_LANGUAGES, type AppLanguage } from '../i18n/languages';
 
 export const LanguageSelector: React.FC = () => {

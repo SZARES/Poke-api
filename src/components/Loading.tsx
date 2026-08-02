@@ -1,9 +1,10 @@
 import React from 'react';
-import { useLanguage } from '../context/LanguageContext';
 
-export const PokeSpinner: React.FC = () => {
-  const { t } = useLanguage();
+interface PokeSpinnerProps {
+  message: string;
+}
 
+export const PokeSpinner: React.FC<PokeSpinnerProps> = ({ message }) => {
   return (
     <div className="flex flex-col justify-center items-center py-12 gap-4">
       <div className="relative w-16 h-16 animate-spin">
@@ -20,7 +21,7 @@ export const PokeSpinner: React.FC = () => {
         </div>
       </div>
       <p className="text-slate-500 dark:text-slate-400 font-medium animate-pulse text-sm">
-        {t.loadingPokedex}
+        {message}
       </p>
     </div>
   );
