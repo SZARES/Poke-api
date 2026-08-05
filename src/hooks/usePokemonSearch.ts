@@ -52,7 +52,7 @@ export function usePokemonSearch(
     );
   }, [cleanSearchQuery, isSearchActive, language, pokemonList, searchIndex]);
 
-  const searchDetailQueries = useQueries({
+  const searchDetailQueries = useQueries({ // da los detalles de los pokemon que coinciden con la busqueda
     queries: matchedSearchEntries.map((entry) => ({
       queryKey: ['pokemon-detail', entry.name],
       queryFn: () => getPokemonDetails(entry.name),

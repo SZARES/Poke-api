@@ -12,7 +12,7 @@ export function normalizeSearchQuery(query: string): string {
   return query.trim().toLowerCase();
 }
 
-export function matchesPokemonSearch(
+export function matchesPokemonSearch( //trae los resultados de la busqueda
   entry: PokemonSearchIndexEntry,
   query: string,
   language: AppLanguage

@@ -7,7 +7,7 @@
  * will be purged in production builds.
  */
 export const getTypeStyles = (type: string): { bg: string; text: string; border: string; glow: string } => {
-  const normalized = type.toLowerCase();
+  const normalized = type.toLowerCase(); // variable local interna
   switch (normalized) {
     case 'grass':
       return {
